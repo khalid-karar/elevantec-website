@@ -1,6 +1,6 @@
 # Elevantec Company website
 
-Static, bilingual (Arabic default at `/`, English at `/en/`) site for Elevantec Company / شركة إليفانتك. Pages: home, about, services, projects (experience), team, contact, privacy.
+Static, bilingual (Arabic default at `/`, English at `/en/`) site for Elevantec Company / شركة إيليفانتك. Pages: home, about, services, projects (experience), team, contact, privacy.
 Built from the Alkarar Arrow site template (same fonts, CSS and JS).
 
 ## Editing
