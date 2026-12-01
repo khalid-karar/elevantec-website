@@ -11,6 +11,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 CSS = "/assets/css/style.css?v=" + _v("assets/css/style.css")
 JS = "/assets/js/main.js?v=" + _v("assets/js/main.js")
+LOGO_H = "/assets/img/logo-h-en.svg?v=" + _v("assets/img/logo-h-en.svg")
+LOGO_EN = "/assets/img/logo-en.png?v=" + _v("assets/img/logo-en.png")
+MARK = "/assets/img/mark.svg?v=" + _v("assets/img/mark.svg")
 
 # ---------------------------------------------------------------- settings (EDIT THESE)
 SITE = "https://elevantec.sa"            # reserved domain
@@ -269,7 +272,7 @@ def header(lang, key):
     links = "".join(f'<a href="{path_for(lang, k)}"' + (' aria-current="page"' if key == k else "") + f'>{n}</a>' for k, n in t["nav"])
     return f'''<a class="skip" href="#main">{t["skip"]}</a>
 <header class="site">
-  <a class="brand" href="{b}" aria-label="{esc(t["brand"])} - {t["home_label"]}"><img src="/assets/img/logo-h-en.svg" alt="" width="161" height="36"></a>
+  <a class="brand" href="{b}" aria-label="{esc(t["brand"])} - {t["home_label"]}"><img src="{LOGO_H}" alt="" width="161" height="36"></a>
   <button class="menu-btn" type="button" hidden aria-label="{MENU[lang][0]}" aria-expanded="false" aria-controls="site-nav" data-open="{MENU[lang][0]}" data-close="{MENU[lang][1]}"><span class="bars" aria-hidden="true"></span></button>
   <nav class="main" id="site-nav" aria-label="{'التنقل الرئيسي' if lang == 'ar' else 'Main'}">
     {links}
@@ -295,7 +298,7 @@ def footer(lang):
     social = f'<p class="social"><a href="{LINKEDIN_URL}" target="_blank" rel="noopener" aria-label="LinkedIn">{LI_SVG}</a></p>' if LINKEDIN_URL else ""
     return f'''<footer class="site">
   <div class="wrap">
-    <div class="stack g12"><a class="brand" href="{b}" aria-label="{esc(t["brand"])}"><img src="/assets/img/logo-h-en.svg" alt="" width="134" height="30" loading="lazy"></a>
+    <div class="stack g12"><a class="brand" href="{b}" aria-label="{esc(t["brand"])}"><img src="{LOGO_H}" alt="" width="134" height="30" loading="lazy"></a>
       <p>{L["hq_val"]}</p>{social}</div>
     <div><h2>{L["links_h"]}</h2><ul>{nav}</ul></div>
     <div><h2>{L["contact_h"]}</h2><ul>{contact}</ul></div>
@@ -391,7 +394,7 @@ def sec_team(t):
     PERSONAL = ["k.abdelrahman@elevantec.sa", "n.kadi@elevantec.sa", "m.abdallah@elevantec.sa"]
     PHOTOS = ["khalid", "nizar", "mohammed"]
     PHONES = {1: ("+966592805555", "+966 59 280 5555")}
-    CREDS = [["CISA"], ["P3O", "PMP", "PMI-RMP", "GRCP", "OKR"], ["PfMP", "PgMP", "PMP", "PMOCP", "PBA"]]
+    CREDS = [["CISA"], ["P3O", "PMP", "PMI-RMP", "GRCP", "OKR"], ["PfMP", "PgMP", "PMP", "PMOCP", "PBA", "CSPP", "GPM"]]
     for i, (n, r, note) in enumerate(t["team"]):
         em = (PERSONAL[i] if i < len(PERSONAL) else None) or EMAIL
         photo = f'<img class="avatar" src="/assets/img/team/{PHOTOS[i]}.jpg" alt="{esc(n)}" width="320" height="320" loading="lazy">' if i < len(PHOTOS) else ""
@@ -458,7 +461,7 @@ def home(lang):
     arrow = "←" if lang == "ar" else "→"
     trust = "".join(f"<li>{CICON(i)}<span>{esc(x)}</span></li>" for i, x in t["trust"])
     pline = '<span aria-hidden="true">|</span>'.join(f"<span>{esc(x)}</span>" for x in t["pillars_line"])
-    logo = "/assets/img/logo-en.png"   # same English logo on both language versions
+    logo = LOGO_EN   # same English logo on both language versions
     dims = (221, 350)
     names = dict(t["nav"])
     cards = "".join(f'<div class="card link"><h3>{names[k]}</h3><p>{g[k]}</p><a class="more stretch" href="{path_for(lang, k)}">{g["more"]} {arrow}</a></div>' for k in PAGES[:4])
@@ -509,7 +512,7 @@ def notfound():
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{CSS}"></head>
 <body><main id="main" style="min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px">
-<div class="stack g20" style="align-items:center"><img src="/assets/img/mark.svg" alt="" width="56" height="88">
+<div class="stack g20" style="align-items:center"><img src="{MARK}" alt="" width="56" height="88">
 <h1 style="font-size:44px">الصفحة غير موجودة</h1><p class="muted">Page not found</p>
 <div class="btns" style="justify-content:center"><a class="btn gold" href="/">الرئيسية</a><a class="btn" href="/en/">Home (English)</a></div></div></main></body></html>
 '''
