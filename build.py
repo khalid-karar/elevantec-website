@@ -394,7 +394,7 @@ def sec_team(t):
     PERSONAL = ["k.abdelrahman@elevantec.sa", "n.kadi@elevantec.sa", "m.abdallah@elevantec.sa"]
     PHOTOS = ["khalid", "nizar", "mohammed"]
     PHONES = {1: ("+966592805555", "+966 59 280 5555")}
-    CREDS = [["CISA"], ["P3O", "PMP", "PMI-RMP", "GRCP", "OKR"], ["PfMP", "PgMP", "PMP", "PMOCP", "PBA", "CSPP", "GPM"]]
+    CREDS = [["CISA"], ["P3O", "PMP", "PMI-RMP", "GRCP", "OKR"], ["PfMP", "PgMP", "PMP", "PMOCP", "PBA", "RMP", "CSPP", "GPM"]]
     for i, (n, r, note) in enumerate(t["team"]):
         em = (PERSONAL[i] if i < len(PERSONAL) else None) or EMAIL
         photo = f'<img class="avatar" src="/assets/img/team/{PHOTOS[i]}.jpg" alt="{esc(n)}" width="320" height="320" loading="lazy">' if i < len(PHOTOS) else ""
